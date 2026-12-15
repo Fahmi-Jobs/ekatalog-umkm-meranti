@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#124c35">
 <meta name="description" content="E-Katalog 36 produk unggulan dari empat UMKM Kabupaten Kepulauan Meranti, Riau.">
+
+<!-- OPEN GRAPH -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="E-Katalog Produk Unggulan UMKM | Kepulauan Meranti">
+<meta property="og:description" content="36 produk unggulan dari 4 UMKM Kabupaten Kepulauan Meranti.">
+<meta property="og:locale" content="id_ID">
+
 <title>E-Katalog Produk Unggulan UMKM | Kepulauan Meranti</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -13,7 +21,10 @@
 </head>
 <body>
 
-<header class="site-header">
+<!-- ===== SCROLL PROGRESS BAR ===== -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
   <a class="brand" href="#beranda">
     <span class="brand-mark">M</span>
     <span>
@@ -22,17 +33,17 @@
     </span>
   </a>
   <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
-  <nav id="mainNav">
-    <a href="#tentang">Tentang</a>
-    <a href="#umkm">Pelaku UMKM</a>
-    <a href="#produk">Katalog Produk</a>
-    <a href="#kontak">Kontak</a>
+  <nav id="mainNav" aria-label="Navigasi utama">
+    <a href="#tentang" data-nav="tentang">Tentang</a>
+    <a href="#umkm" data-nav="umkm">Pelaku UMKM</a>
+    <a href="#produk" data-nav="produk">Katalog Produk</a>
+    <a href="#kontak" data-nav="kontak">Kontak</a>
   </nav>
 </header>
 
 <main>
 
-<!-- HERO -->
+<!-- ===== HERO ===== -->
 <section class="hero" id="beranda">
   <div class="hero-pattern" aria-hidden="true"></div>
   <div class="hero-glow" aria-hidden="true"></div>
@@ -48,14 +59,14 @@
         <strong data-count="4">4</strong>
         <span>UMKM Lokal</span>
       </div>
-      <i></i>
+      <i aria-hidden="true"></i>
       <div>
         <strong data-count="36">36</strong>
         <span>Produk Unggulan</span>
       </div>
     </div>
   </div>
-  <div class="hero-seal">
+  <div class="hero-seal" aria-hidden="true">
     <span>KEBANGGAAN</span>
     <strong>MERANTI</strong>
     <span>PRODUK LOKAL</span>
@@ -63,7 +74,7 @@
   <div class="hero-bottom-ornament" aria-hidden="true">❧ ❧ ❧ ❧ ❧ ❧ ❧ ❧ ❧ ❧ ❧ ❧</div>
 </section>
 
-<!-- INTRO -->
+<!-- ===== INTRO ===== -->
 <section class="intro section-wrap reveal" id="tentang">
   <p class="eyebrow">DARI MERANTI UNTUK INDONESIA</p>
   <h2>Kekayaan Lokal,<br><em>Kebanggaan Bersama</em></h2>
@@ -71,7 +82,7 @@
   <div class="intro-rule"><span>✦</span></div>
 </section>
 
-<!-- VENDORS -->
+<!-- ===== VENDORS ===== -->
 <section class="vendors section-wrap" id="umkm">
   <div class="section-heading reveal">
     <div>
@@ -124,7 +135,7 @@
   </div>
 </section>
 
-<!-- CATALOG -->
+<!-- ===== CATALOG ===== -->
 <section class="catalog" id="produk">
   <div class="section-wrap">
     <div class="section-heading catalog-heading reveal">
@@ -137,26 +148,50 @@
 
     <div class="catalog-tools reveal">
       <label class="search-box">
-        <span class="search-icon">⌕</span>
-        <input id="searchInput" type="search" placeholder="Cari nama produk..." aria-label="Cari nama produk">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Cari nama produk..." aria-label="Cari nama produk" autocomplete="off">
+        <button type="button" class="search-clear" id="searchClear" aria-label="Hapus pencarian" hidden>✕</button>
       </label>
-      <div class="filter-list" id="filterList">
-        <button class="filter-button active" data-filter="all">Semua UMKM</button>
-        <button class="filter-button" data-filter="rumah-oma">Rumah OMA</button>
-        <button class="filter-button" data-filter="kim-nina">KIM NINA</button>
-        <button class="filter-button" data-filter="mak-rita-tenun">MAK RITA TENUN</button>
-        <button class="filter-button" data-filter="sagu-kite">SAGU KITE</button>
+      <div class="filter-list" id="filterList" role="tablist" aria-label="Filter UMKM">
+        <button class="filter-button active" data-filter="all" role="tab" aria-selected="true">
+          Semua UMKM <span class="filter-count" data-count-for="all"></span>
+        </button>
+        <button class="filter-button" data-filter="rumah-oma" role="tab" aria-selected="false">
+          Rumah OMA <span class="filter-count" data-count-for="rumah-oma"></span>
+        </button>
+        <button class="filter-button" data-filter="kim-nina" role="tab" aria-selected="false">
+          KIM NINA <span class="filter-count" data-count-for="kim-nina"></span>
+        </button>
+        <button class="filter-button" data-filter="mak-rita-tenun" role="tab" aria-selected="false">
+          MAK RITA TENUN <span class="filter-count" data-count-for="mak-rita-tenun"></span>
+        </button>
+        <button class="filter-button" data-filter="sagu-kite" role="tab" aria-selected="false">
+          SAGU KITE <span class="filter-count" data-count-for="sagu-kite"></span>
+        </button>
       </div>
     </div>
 
-    <p class="catalog-status" id="catalogStatus" aria-live="polite">Menampilkan 36 produk.</p>
+    <p class="catalog-status" id="catalogStatus" aria-live="polite" aria-atomic="true">Memuat produk…</p>
 
-    <div class="product-grid" id="productGrid"></div>
-    <p class="no-results" id="noResults" hidden>Produk tidak ditemukan. Coba kata kunci atau filter lainnya.</p>
+    <div class="product-grid" id="productGrid" aria-busy="true"></div>
+
+    <div class="no-results" id="noResults" hidden>
+      <div class="no-results-icon" aria-hidden="true">🔍</div>
+      <h3>Produk tidak ditemukan</h3>
+      <p id="noResultsMsg">Coba kata kunci atau filter lainnya.</p>
+      <div class="no-results-suggestions">
+        <span>Saran pencarian:</span>
+        <button type="button" class="suggestion-chip" data-suggest="sagu">sagu</button>
+        <button type="button" class="suggestion-chip" data-suggest="mie">mie</button>
+        <button type="button" class="suggestion-chip" data-suggest="keripik">keripik</button>
+        <button type="button" class="suggestion-chip" data-suggest="kue">kue</button>
+      </div>
+      <button type="button" class="button button-green" id="resetFilters">Reset Semua Filter</button>
+    </div>
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- ===== CONTACT ===== -->
 <section class="contact section-wrap reveal" id="kontak">
   <p class="eyebrow">DUKUNG USAHA LOKAL</p>
   <h2>Bangga Produk <em>Meranti</em></h2>
@@ -167,19 +202,391 @@
 </main>
 
 <footer>
-  <div class="footer-ornament">❧ ✦ ❧ ✦ ❧</div>
+  <div class="footer-ornament" aria-hidden="true">❧ ✦ ❧ ✦ ❧</div>
   <strong>E-KATALOG UMKM KEPULAUAN MERANTI</strong>
   <p>Merawat tradisi, mengangkat potensi, mendukung usaha lokal.</p>
   <small>© <span id="year"></span> E-Katalog Produk Unggulan UMKM Kabupaten Kepulauan Meranti</small>
 </footer>
 
+<!-- ===== BACK TO TOP with progress ring ===== -->
 <button class="back-top" id="backTop" aria-label="Kembali ke atas">
-  <span>↑</span>
+  <svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+    <circle class="progress-ring-bg" cx="22" cy="22" r="19"></circle>
+    <circle class="progress-ring-fill" cx="22" cy="22" r="19"></circle>
+  </svg>
+  <span class="back-top-arrow">↑</span>
 </button>
 
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Pratinjau gambar produk">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Tutup pratinjau">✕</button>
+  <img class="lightbox-image" id="lightboxImage" src="" alt="">
+  <p class="lightbox-caption" id="lightboxCaption"></p>
+</div>
+
+<!-- ===== DATA PRODUK (tetap inline, sesuai struktur lama) ===== -->
 <script>
 window.PRODUCTS = [
-  /* ... data produk Anda tetap sama ... */
+  {
+    "vendor": "rumah-oma",
+    "name": "Ongol-Ongol Sagu",
+    "description": "Kudapan tradisional khas Kepulauan Meranti dari tepung sagu, gula merah, dan kelapa parut. Teksturnya kenyal dan lembut, berpadu dengan rasa manis legit serta gurih kelapa.",
+    "price": "13.000",
+    "unit": "/ porsi",
+    "image": "assets/images/rumah-oma/ongol-ongol-sagu.webp",
+    "tag": "Kudapan tradisional",
+    "weight": ""
+  },
+  {
+    "vendor": "rumah-oma",
+    "name": "Sempolet Sagu",
+    "description": "Hidangan tradisional berbahan tepung sagu yang dimasak bersama sayuran hijau dan lauk laut seperti siput, udang, lokan, atau kerang. Berkuah kental dengan rasa gurih, sedikit pedas, dan segar.",
+    "price": "15.000",
+    "unit": "/ porsi",
+    "image": "assets/images/rumah-oma/sempolet-sagu.webp",
+    "tag": "Kuliner khas Meranti",
+    "weight": ""
+  },
+  {
+    "vendor": "rumah-oma",
+    "name": "Lempeng Sagu",
+    "description": "Olahan pati sagu dan kelapa parut yang dipanggang perlahan hingga renyah di luar dan lembut serta gurih saat dinikmati. Komposisi: tepung sagu, kelapa parut, air, dan garam. Dapat disantap langsung atau dipanaskan sebentar.",
+    "price": "13.000",
+    "unit": "/ porsi",
+    "image": "assets/images/rumah-oma/lempeng-sagu.webp",
+    "tag": "Camilan & oleh-oleh",
+    "weight": ""
+  },
+  {
+    "vendor": "kim-nina",
+    "name": "Serunding Udang Kering",
+    "description": "Serunding udang kering khas Meranti diolah dari udang kering pilihan, kelapa parut, dan racikan rempah tradisional. Teksturnya renyah dan ringan dengan rasa gurih, sedikit manis, serta sentuhan pedas.",
+    "price": "10.000",
+    "unit": "/ 100 gr",
+    "image": "assets/images/kim-nina/serunding-udang-kering.webp",
+    "tag": "Lauk & pelengkap",
+    "weight": ""
+  },
+  {
+    "vendor": "kim-nina",
+    "name": "Wajik Gula Merah",
+    "description": "Wajik tradisional dari beras ketan, santan kelapa, dan gula merah yang dimasak perlahan. Menghadirkan rasa manis legit, gurih alami, dan aroma pandan. Cocok untuk camilan, hantaran, hajatan, arisan, maupun oleh-oleh.",
+    "price": "20.000",
+    "unit": "/ 400 gr",
+    "image": "assets/images/kim-nina/wajik-gula-merah.webp",
+    "tag": "Kue tradisional",
+    "weight": ""
+  },
+  {
+    "vendor": "kim-nina",
+    "name": "Talam Durian",
+    "description": "Perpaduan lapisan kue talam yang lembut dan gurih dengan daging durian yang legit dan beraroma khas. Teksturnya lembut serta lumer di mulut, cocok untuk suguhan, teman minum, atau hantaran.",
+    "price": "15.000",
+    "unit": "/ box",
+    "image": "assets/images/kim-nina/talam-durian.webp",
+    "tag": "Kue tradisional",
+    "weight": ""
+  },
+  {
+    "vendor": "mak-rita-tenun",
+    "name": "Tenun Sagu Meranti",
+    "description": "Kain tenun yang mengangkat kearifan lokal pesisir Kepulauan Meranti. Terinspirasi dari pohon sagu, motifnya menerjemahkan serat empulur, alur pelepah, dan keteguhan batang sagu sebagai lambang masyarakat yang ulet, mandiri, dan selaras dengan alam.",
+    "price": "2.500.000",
+    "unit": "/ set",
+    "image": "assets/images/mak-rita-tenun/tenun-sagu-meranti.webp",
+    "tag": "Kriya & wastra Melayu",
+    "weight": ""
+  },
+  {
+    "vendor": "mak-rita-tenun",
+    "name": "Tanjak Motif Sagu Meranti",
+    "description": "Tanjak bernuansa Melayu yang terinspirasi dari pohon sagu sebagai simbol ketahanan dan kemakmuran lokal. Cocok dikenakan pada acara adat, seremoni resmi, perayaan daerah, maupun busana kontemporer bernuansa Nusantara.",
+    "price": "500.000",
+    "unit": "/ buah",
+    "image": "assets/images/mak-rita-tenun/tanjak-motif-sagu-meranti.webp",
+    "tag": "Busana adat Melayu",
+    "weight": ""
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Pisang Sale",
+    "description": "Pisang sale pilihan dengan rasa manis alami dan tekstur kenyal serta lembut. Cocok sebagai camilan, oleh-oleh, maupun teman minum teh dan kopi.",
+    "price": "21.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/pisang-sale.webp",
+    "tag": "Camilan tradisional",
+    "weight": "150 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Keripik Tempe Sagu",
+    "description": "Camilan renyah perpaduan tempe dan tepung sagu dengan cita rasa gurih yang khas. Cocok untuk teman santai kapan saja.",
+    "price": "18.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/keripik-tempe-sagu.webp",
+    "tag": "Keripik & camilan",
+    "weight": ""
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Semprong Sagu",
+    "description": "Camilan tradisional khas Meranti dari tepung sagu pilihan. Teksturnya tipis, renyah, dan gurih dengan rasa autentik.",
+    "price": "30.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/semprong-sagu.webp",
+    "tag": "Oleh-oleh khas Meranti",
+    "weight": ""
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Dessert Sagu Mutiara",
+    "description": "Sajian manis praktis berbahan dasar sagu pilihan. Teksturnya lembut, kenyal, dan creamy, cocok dinikmati sebagai hidangan penutup yang menyegarkan.",
+    "price": "18.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/dessert-sagu-mutiara.webp",
+    "tag": "Dessert sagu",
+    "weight": "150 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Minyak Bawang Mix",
+    "description": "Minyak aromatik dari perpaduan bawang merah dan bawang putih pilihan, menghasilkan aroma gurih dan cita rasa yang lebih lezat. Cocok untuk menumis, memasak, atau pelengkap aneka hidangan.",
+    "price": "15.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/minyak-bawang-mix.webp",
+    "tag": "Bumbu & pelengkap",
+    "weight": "100 ml"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Cookies Donat Sagu",
+    "description": "Cookies donat sagu khas Kepulauan Meranti dibuat dari sagu pilihan dengan dua rasa dalam satu kemasan, cokelat dan vanila. Teksturnya renyah di luar dan lembut di dalam.",
+    "price": "28.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/cookies-donat-sagu.webp",
+    "tag": "Kue & cookies",
+    "weight": "150 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Ikan Langgai Crispy",
+    "description": "Camilan ikan laut khas Kepulauan Meranti yang diolah dengan resep pilihan, menghasilkan rasa gurih, renyah, dan lezat. Cocok sebagai teman makan, camilan keluarga, maupun oleh-oleh.",
+    "price": "20.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/ikan-langgai-crispy.webp",
+    "tag": "Olahan hasil laut",
+    "weight": "75 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Liberika",
+    "description": "Kopi khas Kepulauan Meranti dengan cita rasa alami, aroma kuat, dan rasa yang lebih pekat. Dibuat dari biji kopi pilihan dan diproses secara higienis.",
+    "price": "30.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/liberika.webp",
+    "tag": "Kopi lokal",
+    "weight": "200 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Sesagon",
+    "description": "Makanan selingan khas Kepulauan Meranti yang diolah dari tepung sagu dan kelapa pilihan. Teksturnya renyah dan gurih, dibuat dengan cara disangrai tanpa minyak.",
+    "price": "22.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/sesagon.webp",
+    "tag": "Camilan tradisional",
+    "weight": "200 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Cookies Brownies",
+    "description": "Cookies brownies sagu khas Meranti memadukan rasa cokelat yang lezat dan tekstur rapuh. Dibuat dari tepung sagu berkualitas, cocok untuk teman minum teh, camilan keluarga, atau oleh-oleh.",
+    "price": "28.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/cookies-brownies.webp",
+    "tag": "Kue & cookies",
+    "weight": "150 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Pizza Kriuk",
+    "description": "Camilan renyah Boedjang dengan rasa gurih keju. Terbuat dari bahan pilihan dan diolah secara higienis, cocok untuk teman santai kapan saja.",
+    "price": "19.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/pizza-kriuk.webp",
+    "tag": "Camilan gurih",
+    "weight": "130 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Mosagu",
+    "description": "Aneka kue olahan sagu khas Meranti dengan cita rasa lezat, renyah, dan cocok sebagai oleh-oleh khas daerah.",
+    "price": "20.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/mosagu.webp",
+    "tag": "Aneka olahan sagu",
+    "weight": ""
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Kue DAM",
+    "description": "Kue tradisional dengan cita rasa khas, tekstur renyah, dan rasa manis yang pas. Dibuat dari bahan pilihan berkualitas, cocok dinikmati bersama keluarga.",
+    "price": "20.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/kue-dam.webp",
+    "tag": "Kue tradisional",
+    "weight": ""
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Stik Sagu Keju",
+    "description": "Camilan gurih dan renyah berbahan dasar tepung sagu dengan cita rasa keju yang lezat. Teksturnya ringan dan renyah.",
+    "price": "19.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/stik-sagu-keju.webp",
+    "tag": "Camilan gurih",
+    "weight": "110 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Bangkit Sagu Original",
+    "description": "Camilan kering khas Riau dari sagu pilihan. Teksturnya gurih, renyah, dan lumer di mulut dengan rasa original yang khas.",
+    "price": "28.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/bangkit-sagu-original.webp",
+    "tag": "Kue tradisional",
+    "weight": "250 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Sohuy \u2013 Mie Sohun Instan",
+    "description": "Mie sohun instan rasa ayam keju creamy yang gurih dan lezat, dilengkapi cuanki dan segule untuk tekstur renyah. Praktis disajikan dan cocok dinikmati kapan saja.",
+    "price": "15.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/sohuy-mie-sohun.webp",
+    "tag": "Makanan praktis",
+    "weight": ""
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Mie Sagu Khas Meranti",
+    "description": "Mie sagu khas Meranti dari tepung sagu pilihan dengan tekstur kenyal, lembut, dan gurih. Cocok diolah menjadi mie goreng, mie kuah, atau mie tumis.",
+    "price": "5.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/mie-sagu.webp",
+    "tag": "Olahan sagu",
+    "weight": ""
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Misagu Boedjang \u2013 Mie Sagu Goreng",
+    "description": "Mie sagu khas Riau dengan tekstur kenyal dan gurih, diolah dengan bumbu rempah pilihan. Praktis dimasak sebagai menu mie goreng yang lezat dan mengenyangkan.",
+    "price": "20.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/misagu-mie-sagu-goreng.webp",
+    "tag": "Makanan praktis",
+    "weight": "135 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Misagu Boedjang \u2013 Mie Sagu Ayam",
+    "description": "Mie sagu khas Riau dengan tekstur kenyal dan lembut, disajikan dengan bumbu ayam gurih yang lezat. Praktis dimasak untuk menu makan sehari-hari.",
+    "price": "20.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/misagu-mie-sagu-ayam.webp",
+    "tag": "Makanan praktis",
+    "weight": "200 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Mie Sagu Nak Dare",
+    "description": "Mie sagu khas Riau dari bahan pilihan, bertekstur kenyal dan tidak mudah putus. Cocok diolah menjadi aneka masakan seperti mie goreng, mie kuah, maupun mie ayam.",
+    "price": "28.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/mie-sagu-nak-dare.webp",
+    "tag": "Olahan sagu",
+    "weight": "400 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Ikan Teri Biles Crispy",
+    "description": "Camilan ikan teri pilihan dengan tekstur renyah dan rasa gurih yang nikmat. Cocok sebagai camilan maupun pelengkap hidangan sehari-hari.",
+    "price": "23.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/ikan-teri-biles-crispy.webp",
+    "tag": "Olahan hasil laut",
+    "weight": "80 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Tepung Sagu",
+    "description": "Tepung sagu asli dengan kualitas pilihan, cocok untuk berbagai olahan makanan seperti kue, bolu, kue tradisional, maupun campuran olahan lainnya.",
+    "price": "13.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/tepung-sagu.webp",
+    "tag": "Bahan pangan lokal",
+    "weight": ""
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Kerupuk Sagu Belacan",
+    "description": "Kerupuk sagu dengan cita rasa belacan yang khas, gurih, dan renyah. Cocok dijadikan camilan keluarga maupun oleh-oleh khas daerah.",
+    "price": "20.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/kerupuk-sagu-belacan.webp",
+    "tag": "Kerupuk & camilan",
+    "weight": "500 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Sagun Kelape",
+    "description": "Kue tradisional khas Meranti dengan cita rasa gurih dan manis khas kelapa. Teksturnya renyah, nikmat sebagai teman minum teh atau kopi.",
+    "price": "18.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/sagun-kelape.webp",
+    "tag": "Kue tradisional",
+    "weight": ""
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Keripik Brownies Sagu",
+    "description": "Camilan renyah berbahan dasar sagu dengan rasa brownies yang legit dan khas. Cocok untuk teman ngopi, ngeteh, atau camilan sehari-hari.",
+    "price": "18.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/keripik-brownies-sagu.webp",
+    "tag": "Keripik & camilan",
+    "weight": "40 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Sagule Sagu Lemak",
+    "description": "Camilan khas Meranti berbahan dasar sagu pilihan, diolah secara higienis dengan cita rasa gurih dan renyah. Cocok dinikmati sebagai camilan sehari-hari.",
+    "price": "20.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/sagule-sagu-lemak.webp",
+    "tag": "Camilan tradisional",
+    "weight": "100 gram"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Sari Jeruk Kasturi",
+    "description": "Minuman sari jeruk kasturi alami dengan rasa asam segar dan aroma khas yang menyegarkan. Dibuat dari jeruk kasturi pilihan, tanpa pewarna buatan, praktis dan siap dinikmati.",
+    "price": "35.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/sari-jeruk-kasturi.webp",
+    "tag": "Minuman lokal",
+    "weight": "250 ml"
+  },
+  {
+    "vendor": "sagu-kite",
+    "name": "Belacan Ketapang",
+    "description": "Olahan hasil laut khas Kepulauan Meranti dari udang segar pilihan yang diolah secara tradisional dan dikeringkan. Memiliki aroma khas yang kuat dan rasa gurih alami.",
+    "price": "20.000",
+    "unit": "",
+    "image": "assets/images/sagu-kite/belacan-ketapang.webp",
+    "tag": "Bumbu & hasil laut",
+    "weight": "120 gram"
+  }
 ];
 </script>
 <script src="script.js"></script>
